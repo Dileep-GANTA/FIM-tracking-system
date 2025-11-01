@@ -1,0 +1,89 @@
+<%- include('partials/header') %>
+
+<h1>FIM Material Master</h1>
+<p>Add new materials to the master database.</p>
+
+<div class="card mb-4">
+    <div class="card-header">Add New Material</div>
+    <div class="card-body">
+        <form action="/admin/materials/add" method="POST" class="row g-3">
+            <div class="col-md-3">
+                <label for="material_code" class="form-label">Material Code*</label>
+                <input type="text" class="form-control" id="material_code" name="material_code" required minlength = 11 maxlength = 11> 
+            </div>
+            <div class="col-md-4">
+                <label for="description" class="form-label">Description*</label>
+                <input type="text" class="form-control" id="description" name="description" required>
+            </div>
+            <div class="col-md-2">
+                <label for="unit" class="form-label">Unit*</label>
+                <select class="form-select" id="unit" name="unit" required>
+                    <option value="">Choose...</option>
+                    <option value="MT">MT (Metric Tonne)</option>
+                    <option value="Mtrs">Mtrs (Meters)</option>
+                    <option value="Nos">Nos (Numbers)</option>
+                    <option value="Units">Units</option>
+                    <option value="Kgs">Kgs (Kilograms)</option>
+                    <option value="Ltrs">Ltrs (Liters)</option>
+                    <option value="Bags">Bags</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label for="group_id" class="form-label">Group*</label>
+                <select class="form-select" id="group_id" name="group_id" required> 
+                    <option value="">Choose...</option>
+                    <% groups.forEach(group => { %>
+                        <option value="<%= group.id %>"><%= group.group_name %></option>
+                    <% }) %>
+                </select>
+            </div>
+            
+            <div class="col-md-3" id="sub-group-div" style="display: none;">
+    <label for="sub_group_id" class="form-label">Sub-Category</label>
+    <select class="form-select" id="sub_group_id" name="sub_group_id">
+        <option value="">Choose...</option>
+        <% subGroups.forEach(sub => { %>
+            <option value="<%= sub.id %>" data-group-id="<%= sub.group_id %>" class="sub-group-option" style="display: none;">
+                <%= sub.sub_group_name %>
+            </option>
+        <% }) %>
+    </select>
+</div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">Add Material</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">Materials List</div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped table-sm">
+                <thead>
+                    <tr>
+                        <th>Group</th>
+                        <th>Sub-Group</th>
+                        <th>Material Code</th>
+                        <th>Description</th>
+                        <th>Unit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% materials.forEach(mat => { %>
+                        <tr>
+                            <td><%= mat.group_name %></td>
+                            <td><%= mat.sub_group_name || 'N/A' %></td>
+                            <td><%= mat.material_code %></td>
+                            <td><%= mat.description %></td>
+                            <td><%= mat.unit %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

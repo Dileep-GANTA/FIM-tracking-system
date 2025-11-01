@@ -1,0 +1,102 @@
+<%- include('partials/header') %>
+
+<h1>Reports</h1>
+<p>Generate a detailed chronological report for a specific work order.</p>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form action="/reports/generate" method="POST">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label for="sap_order_number" class="form-label">SAP Order Number*</label>
+                    <input type="text" class="form-control" id="sap_order_number" name="sap_order_number" required value="<%= reportData ? reportData.orderDetails.sap_order_number : '' %>">
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-primary">Generate Report</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<% if (reportData) { %>
+<div class="card" id="report-output">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        Report for SAP Order: <strong><%= reportData.orderDetails.sap_order_number %></strong>
+        <button class="btn btn-sm btn-outline-secondary" onclick="window.print()">Download / Print</button>
+    </div>
+    <div class="card-body">
+        <h4 class="mb-3">Work Order Details</h4>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <p><strong>Description:</strong> <%= reportData.orderDetails.work_order_description %></p>
+                <p><strong>Vendor:</strong> <%= reportData.orderDetails.vendor_name %> (<%= reportData.orderDetails.vendor_code %>)</p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>SAP Order Date:</strong> <%= reportData.orderDetails.sap_date %></p>
+                <p><strong>Work Period:</strong> <%= reportData.orderDetails.start %> to <%= reportData.orderDetails.end %></p>
+            </div>
+        </div>
+
+        <h4 class="mb-3">FIM Allotment Summary</h4>
+        <table class="table table-sm table-bordered mb-4">
+            <thead class="table-light">
+                <tr>
+                    <% reportData.allotment.forEach(a => { %>
+                        <th class="text-center"><%= a.group_name %></th>
+                    <% }) %>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <% reportData.allotment.forEach(a => { %>
+                        <td class="text-center"><%= parseFloat(a.allotted_quantity).toFixed(3) %></td>
+                    <% }) %>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4 class="mb-3">Chronological Transaction Log</h4>
+        <table class="table table-sm table-striped table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>S.No.</th>
+                    <th>Date</th>
+                    <th>Control No.</th>
+                    <th>Material Code</th>
+                    <th>Description</th>
+                    <th>Unit</th>
+                    <th>Mvt. Type</th>
+                    <th>Mvt. Code</th>
+                    <th class="text-end">Quantity</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (reportData.transactions.length === 0) { %>
+                    <tr>
+                        <td colspan="9" class="text-center">No transactions found for this work order.</td>
+                    </tr>
+                <% } else { %>
+                    <% reportData.transactions.forEach((tx, index) => { %>
+                        <tr>
+                            <td><%= index + 1 %></td>
+                            <td><%= tx.trans_date %></td>
+                            <td><%= tx.control_number %></td>
+                            <td><%= tx.material_code %></td>
+                            <td><%= tx.description %></td>
+                            <td><%= tx.unit %></td>
+                            <td><%= tx.movement_type %></td>
+                            <td><%= tx.movement_type_code %></td>
+                            <td class="text-end text-<%= tx.movement_type === 'Issue' ? 'danger' : 'success' %>">
+                                <%= parseFloat(tx.quantity).toFixed(3) %>
+                            </td>
+                        </tr>
+                    <% }) %>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</div>
+<% } %>
+
+<%- include('partials/footer1') %>

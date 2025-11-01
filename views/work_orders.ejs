@@ -1,0 +1,372 @@
+<%- include('partials/header') %>
+
+<h1>Work Order Management</h1>
+<p>Add new work orders or amend existing ones.</p>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <a class="btn-link text-decoration-none" data-bs-toggle="collapse" href="#addWorkOrderCollapse" role="button">
+            <strong>Add New Work Order</strong> 
+        </a>
+    </div>
+    <div class="collapse" id="addWorkOrderCollapse">
+        <div class="card-body">
+            <form action="/admin/work-orders/add" method="POST" id="addWorkOrderForm">
+                <div class="row g-3 mb-3">
+                    <div class="col-md-3">
+                        <label for="sap_order_number" class="form-label">SAP Order Number*</label>
+                        <input type="text" class="form-control" id="sap_order_number" name="sap_order_number" required minlength="10" maxlength="10" >
+                        <p id="error-message" style="color: red;"></p>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="sap_order_date" class="form-label">SAP Order Date*</label>
+                        <input type="date" class="form-control" id="sap_order_date" name="sap_order_date" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="work_order_number" class="form-label">Work Order Number*</label>
+                        <input type="text" class="form-control" id="work_order_number" name="work_order_number" required> 
+                    </div>
+                    <div class="col-md-3">
+                        <label for="work_order_date" class="form-label">Work Order Date*</label>
+                        <input type="date" class="form-control" id="work_order_date" name="work_order_date" required> 
+                    </div>
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label for="work_order_description" class="form-label">Work Order Description*</label>
+                        <textarea class="form-control" id="work_order_description" name="work_order_description" rows="1" required></textarea> 
+                    </div>
+                    <div class="col-md-3">
+                        <label for="vendor_name" class="form-label">Vendor Name*</label>
+                        <input type="text" class="form-control" id="vendor_name" name="vendor_name" required> 
+                    </div>
+                    <div class="col-md-3">
+                        <label for="vendor_code" class="form-label">Vendor Code*</label>
+                        <input type="text" class="form-control" id="vendor_code" name="vendor_code" required> 
+                    </div>
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-3">
+                        <label for="start_date" class="form-label">Work Order Start Date*</label>
+                        <input type="date" class="form-control" id="start_date" name="start_date" required> 
+                    </div>
+                    <div class="col-md-3">
+                        <label for="end_date" class="form-label">Work Order End Date*</label>
+                        <input type="date" class="form-control" id="end_date" name="end_date" required> 
+                    </div>
+                    <div class="col-md-3">
+                        <label for="location_type" class="form-label">Location*</label>
+                        <select class="form-select" id="location_type" name="location_type" required> 
+                            <option value="">Choose...</option>
+                            <option value="Plant">Plant</option>
+                            <option value="Township">Township</option>
+                        </select>
+                    </div>
+                </div>
+                <h6>FIM Allotted Quantity</h6>
+                <div class="row g-3 mb-3">
+                    <div class="col">
+                        <label for="allot_g1" class="form-label">G1. Cement (MT)</label>
+                        <input type="number" step="0.001" class="form-control" id="allot_g1" name="allot_g1" value="0">
+                    </div>
+                    <div class="col">
+                        <label for="allot_g2" class="form-label">G2. Steel (MT)</label>
+                        <input type="number" step="0.001" class="form-control" id="allot_g2" name="allot_g2" value="0">
+                    </div>
+                    <div class="col">
+                        <label for="allot_g3" class="form-label">G3. Pipes (Mtrs)</label>
+                        <input type="number" step="0.001" class="form-control" id="allot_g3" name="allot_g3" value="0">
+                    </div>
+                    <div class="col">
+                        <label for="allot_g4" class="form-label">G4. Sheets (Units)</label>
+                        <input type="number" step="0.001" class="form-control" id="allot_g4" name="allot_g4" value="0">
+                    </div>
+                    <div class="col">
+                        <label for="allot_g5" class="form-label">G5. Paints (Liters)</label>
+                        <input type="number" step="0.001" class="form-control" id="allot_g5" name="allot_g5" value="0">
+                    </div>
+                    <div class="col">
+                        <label for="allot_g6" class="form-label">G6. Others (Units)</label>
+                        <input type="number" step="0.001" class="form-control" id="allot_g6" name="allot_g6" value="0">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Work Order</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <a class="btn-link text-decoration-none" data-bs-toggle="collapse" href="#amendWorkOrderDateCollapse" role="button">
+            <strong>Amend Work Order Date</strong> 
+        </a>
+    </div>
+    <div class="collapse" id="amendWorkOrderDateCollapse">
+        <div class="card-body">
+            <form action="/admin/work-orders/amend-date" method="POST" id="amendWorkOrderDateForm">
+                 <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                        <label for="amend_date_sap_order_number" class="form-label">SAP Order Number to Amend*</label>
+                        <input type="text" class="form-control" id="amend_date_sap_order_number" name="sap_order_number" required placeholder="Search by SAP Number">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="amend_date_new_end_date" class="form-label">New End Date*</label>
+                        <input type="date" class="form-control" id="amend_date_new_end_date" name="end_date" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-warning">Amend Date</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <a class="btn-link text-decoration-none" data-bs-toggle="collapse" href="#amendWorkOrderQtyCollapse" role="button">
+            <strong>Amend Allotted Quantities</strong> 
+        </a>
+    </div>
+    <div class="collapse" id="amendWorkOrderQtyCollapse"> 
+        <div class="card-body">
+            <form action="/admin/work-orders/amend" method="POST" id="amendWorkOrderForm">
+                 <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                        <label for="amend_sap_order_number" class="form-label">SAP Order Number to Amend*</label>
+                        <input type="text" class="form-control" id="amend_sap_order_number" name="sap_order_number" required placeholder="Search by SAP Number">
+                    </div>
+                    </div>
+                <h6>New Allotted Quantities (Overwrites existing)</h6>
+                <div class="row g-3 mb-3">
+                     <div class="col">
+                         <label for="amend_g1" class="form-label">G1. Cement (MT)</label>
+                        <input type="number" step="0.001" class="form-control" id="amend_g1" name="amend_allot_g1" placeholder="New Qty">
+                    </div>
+                    <div class="col">
+                        <label for="amend_g2" class="form-label">G2. Steel (MT)</label>
+                        <input type="number" step="0.001" class="form-control" id="amend_g2" name="amend_allot_g2" placeholder="New Qty">
+                    </div>
+                    <div class="col">
+                        <label for="amend_g3" class="form-label">G3. Pipes (Mtrs)</label>
+                        <input type="number" step="0.001" class="form-control" id="amend_g3" name="amend_allot_g3" placeholder="New Qty">
+                    </div>
+                    <div class="col">
+                        <label for="amend_g4" class="form-label">G4. Sheets (Units)</label>
+                        <input type="number" step="0.001" class="form-control" id="amend_g4" name="amend_allot_g4" placeholder="New Qty">
+                    </div>
+                    <div class="col">
+                        <label for="amend_g5" class="form-label">G5. Paints (Liters)</label>
+                        <input type="number" step="0.001" class="form-control" id="amend_g5" name="amend_allot_g5" placeholder="New Qty">
+                    </div>
+
+                    <div class="col">
+                        <label for="amend_g6" class="form-label">G6. Others (Units)</label>
+                        <input type="number" step="0.001" class="form-control" id="amend_g6" name="amend_allot_g6" placeholder="New Qty">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-warning">Amend Quantities</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">Existing Work Orders</div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped table-sm">
+                <thead>
+                    <tr>
+                        <th>SAP Order</th>
+                        <th>Description</th>
+                        <th>Vendor</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Location</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <% workOrders.forEach(wo => { %>
+                        <tr>
+                            <td><%= wo.sap_order_number %></td>
+                            <td><%= wo.work_order_description %></td>
+                            <td><%= wo.vendor_name %></td>
+                            <td><%= wo.start_date %></td>
+                            <td><%= wo.end_date %></td>
+                            <td><%= wo.location_type %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="confirmWorkOrderModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="confirmModalLabel">Confirm Work Order Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Please review all information before proceeding.</p>
+                <table class="table table-sm table-bordered">
+                    <tbody>
+                        <tr>
+                            <td style="width: 30%;"><strong>SAP Order Number</strong></td>
+                            <td id="confirm_sap_number"></td>
+                        </tr>
+                        <tr>
+                            <td><strong>SAP Order Date</strong></td>
+                            <td id="confirm_sap_date"></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Work Order Number</strong></td>
+                            <td id="confirm_wo_number"></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Work Order Date</strong></td>
+                            <td id="confirm_wo_date"></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Description</strong></td>
+                            <td id="confirm_description"></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Vendor Name & Code</strong></td>
+                            <td id="confirm_vendor_name"></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Work Period</strong></td>
+                            <td id="confirm_period"></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Location</strong></td>
+                            <td id="confirm_location"></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"><strong>Allotted Quantities</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="ps-4">G1. Cement (MT)</td>
+                            <td id="confirm_allot_g1"></td>
+                        </tr>
+                        <tr>
+                            <td class="ps-4">G2. Steel (MT)</td>
+                            <td id="confirm_allot_g2"></td>
+                        </tr>
+                        <tr>
+                            <td class="ps-4">G3. Pipes (Mtrs)</td>
+                            <td id="confirm_allot_g3"></td>
+                        </tr>
+                        <tr>
+                            <td class="ps-4">G4. Sheets (Units)</td>
+                            <td id="confirm_allot_g4"></td>
+                        </tr>
+                        <tr>
+                            <td class="ps-4">G5. Paints (Liters)</td>
+                            <td id="confirm_allot_g5"></td>
+                        </tr>
+                        <tr>
+                            <td class="ps-4">G6. Others (Units)</td>
+                            <td id="confirm_allot_g6"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="proceedSubmitBtn">Proceed</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<div class="modal fade" id="amendWorkOrderDateModal" tabindex="-1" aria-labelledby="amendModalDateLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="amendModalDateLabel">Confirm Date Amendment</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Please review the changes.</p>
+                <table class="table table-sm table-bordered">
+                    <tbody>
+                        <tr>
+                            <td style="width: 50%;"><strong>SAP Order to Amend</strong></td>
+                            <td id="confirm_amend_date_sap_number"></td>
+                        </tr>
+                        <tr>
+                            <td><strong>New End Date</strong></td>
+                            <td id="confirm_amend_date_new_end_date"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-warning" id="proceedAmendDateBtn">Proceed with Amendment</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="amendWorkOrderModal" tabindex="-1" aria-labelledby="amendModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="amendModalLabel">Confirm Amendment Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Please review the changes. Fields left blank will not be updated.</p>
+                <table class="table table-sm table-bordered">
+                    <tbody>
+                        <tr>
+                            <td style="width: 50%;"><strong>SAP Order to Amend</strong></td>
+                            <td id="confirm_amend_sap_number"></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"><strong>New Allotted Quantities</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="ps-4">G1. Cement (MT)</td>
+                            <td id="confirm_amend_g1"></td>
+                        </tr>
+                        <tr>
+                            <td class="ps-4">G2. Steel (MT)</td>
+                            <td id="confirm_amend_g2"></td>
+                        </tr>
+                        <tr>
+                            <td class="ps-4">G3. Pipes (Mtrs)</td>
+                            <td id="confirm_amend_g3"></td>
+                        </tr>
+                        <tr>
+                            <td class="ps-4">G4. Sheets (Units)</td>
+                            <td id="confirm_amend_g4"></td>
+                        </tr>
+                        <tr>
+                            <td class="ps-4">G5. Paints (Liters)</td>
+                            <td id="confirm_amend_g5"></td>
+                        </tr>
+                        <tr>
+                            <td class="ps-4">G6. Others (Units)</td>
+                            <td id="confirm_amend_g6"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-warning" id="proceedAmendBtn">Proceed with Amendment</button>
+            </div>
+        </div>
+    </div>
+</div>
+<%- include('partials/footer') %>

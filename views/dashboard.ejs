@@ -1,0 +1,39 @@
+<%- include('partials/header') %>
+
+<h1>Dashboard</h1>
+<p>Welcome to the FIM Tracking System.</p>
+<hr>
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Transactions</h5>
+                <p class="card-text">Record new material Issues or Returns against a work order.</p>
+                <a href="/transactions" class="btn btn-primary">Go to Transactions</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Reports</h5>
+                <p class="card-text">Generate and view detailed reports for any work order.</p>
+                <a href="/reports" class="btn btn-primary">Go to Reports</a>
+            </div>
+        </div>
+    </div>
+    <% if (user.role === 'admin') { %>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Admin Controls</h5>
+                <p class="card-text">Manage work orders and the FIM material master database.</p>
+                <a href="/admin/work-orders" class="btn btn-secondary me-2">Work Orders</a>
+                <a href="/admin/materials" class="btn btn-secondary">Materials</a>
+            </div>
+        </div>
+    </div>
+    <% } %>
+</div>
+
+<%- include('partials/footer1') %>
